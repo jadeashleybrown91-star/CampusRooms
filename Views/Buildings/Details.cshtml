@@ -1,0 +1,28 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model Building
+<h1>@Model.Name</h1>
+<h2>Rooms in this building</h2>
+@if (Model.Rooms == null || !Model.Rooms.Any())
+{
+    <p>No rooms in this building yet.</p>
+}
+else
+{
+    <ul>
+        @foreach (Room room in Model.Rooms)
+        {
+            <li>
+                <a asp-controller="Rooms" asp-action="Details" asp-route-id="@room.Id">@room.Code: @room.Name</a>
+                - @room.Seats seats
+                </li>
+        }
+        
+    </ul>
+}
+<p> 
+    <a asp-controller="Rooms" asp-action="Index">All Rooms</a>
+</p>

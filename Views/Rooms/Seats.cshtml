@@ -1,0 +1,26 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model List<Room>
+<h1>Rooms</h1>
+<table class="table">
+    <tr>
+        <td>Code</td>
+        <td>Name</td>
+        <td>Seats</td>
+        <td>Building</td>
+        <td>Projector</td>
+    </tr>
+    @foreach (Room each_room in Model)
+    {
+        <tr>
+            <td>@each_room.Code</td>
+            <td>@each_room.Name</td>
+            <td>@each_room.Seats</td>
+            <td>@each_room.Building?.Name</td>
+            <td>@each_room.HasProjector </td>
+        </tr>
+    }
+</table>
